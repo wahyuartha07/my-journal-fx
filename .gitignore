@@ -1,0 +1,17 @@
+# Dependencies (≈ vendor/ di Laravel)
+node_modules/
+
+# Environment variables (berisi password database & secret JWT)
+.env
+.env.*
+!.env.example
+
+# Hasil build
+dist/
+
+# File upload dari user (gambar chart)
+server/uploads/
+
+# File sistem Mac & log
+.DS_Store
+*.log
