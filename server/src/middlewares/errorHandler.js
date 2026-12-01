@@ -7,7 +7,7 @@ export const errorHandler = (err, req, res, next) => {
     }
 
     const body = {
-        message: status === 5000 ? 'Internal server error' : err.message,
+        message: status === 500 ? 'Internal server error' : err.message,
     }
 
     if (err.errors) {
