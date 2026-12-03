@@ -1,9 +1,18 @@
 export const errorHandler = (err, req, res, next) => {
-    console.error(err)
 
     const status = err.status || 500
 
-    res.status(status).json({
+    if (status == 500) {
+        console.error(err)
+    }
+
+    const body = {
         message: status === 500 ? 'Internal server error' : err.message,
-    })
+    }
+
+    if (err.errors) {
+        body.errors = err.errors
+    }
+
+    res.status(status).json(body)
 }
