@@ -56,3 +56,10 @@ export const login = async (req, res) => {
         }
     })
 }
+
+export const getMe = (req, res) => {
+  res.json({
+    message: 'OK',
+    data: { user: toPublicUser(req.user) },
+  });
+};

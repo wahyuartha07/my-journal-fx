@@ -6,6 +6,6 @@ export const signToken = (userId) => {
     })
 }
 
-export const veriifyToken = (token) => {
-    return jwt.veriify(token, process.env.JWT_SECRET)
+export const verifyToken = (token) => {
+    return jwt.verify(token, process.env.JWT_SECRET)
 }
