@@ -35,7 +35,7 @@ function RegisterPage() {
   };
 
   return (
-    <AuthLayout image={registerImage} imagePosition="left">
+    <AuthLayout formPosition="right">
       <AuthTabs />
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
