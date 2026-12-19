@@ -1,35 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Routes, Route } from 'react-router';
+import LandingPage from './pages/LandingPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function App() {
-  const [health, setHealth] = useState(null);
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((json) => setHealth(json.data))
-      .catch(() => setHealth(null));
-  }, []);
-
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <div className="bg-white border border-line rounded-xl p-8 w-96">
-        <h1 className="font-heading text-3xl font-semibold text-primary">
-          My Journal Fx
-        </h1>
-        <p className="text-muted mt-2">Frontend to backend connection</p>
-
-        <p className="mt-6">
-          API status:{' '}
-          <span
-            className={
-              health ? 'text-success font-semibold' : 'text-danger font-semibold'
-            }
-          >
-            {health ? health.status : 'not connected'}
-          </span>
-        </p>
-      </div>
-    </main>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
