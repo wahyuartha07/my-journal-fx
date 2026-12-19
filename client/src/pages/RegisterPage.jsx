@@ -1,3 +1,4 @@
+import { apiRequest } from '../lib/api'
 import { useState } from 'react';
 import { CircleUser, Mail } from 'lucide-react';
 import AuthLayout from '../components/auth/AuthLayout.jsx';
@@ -6,7 +7,6 @@ import SocialLogin from '../components/auth/SocialLogin.jsx';
 import TextField from '../components/ui/TextField.jsx';
 import PasswordField from '../components/ui/PasswordField.jsx';
 import Button from '../components/ui/Button.jsx';
-import registerImage from '../assets/auth-register.png';
 import Toast from '../components/ui/Toast.jsx';
 
 function RegisterPage() {
@@ -14,22 +14,48 @@ function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [confirmError, setConfirmError] = useState('');
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [notice, setNotice] = useState('');
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setErrors({})
 
     if (password !== confirmPassword) {
-      setConfirmError('Passwords do not match');
+      setErrors({ confirmPassword: 'Passwords do not match' });
       return;
     }
 
-    setConfirmError('');
-    console.log({ name, email, password });
+    setIsSubmitting(true)
+
+    try {
+      const data = await apiRequest('/auth/register', {
+        method: 'POST',
+        body: { name, email, password },
+      })
+      console.log('Registration success:', data)
+    } catch (error) {
+      if (error.errors) {
+        setErrors({
+          name: error.errors.name?.[0],
+          email: error.errors.email?.[0],
+          password: error.errors.password?.[0],
+        })
+      } else {
+        showNotice(error.message)
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const showNotice = (message) => {
+    setNotice(message)
+    setTimeout(() => setNotice(''), 3000);
   };
 
-   const showComingSoon = () => {
+  const showComingSoon = () => {
     setNotice('This feature is coming soon.');
     setTimeout(() => setNotice(''), 3000);
   };
@@ -49,8 +75,9 @@ function RegisterPage() {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
+          error={errors.name}
         />
-        
+
         <TextField
           label="Email"
           icon={Mail}
@@ -61,6 +88,7 @@ function RegisterPage() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
+          error={errors.email}
         />
 
         <PasswordField
@@ -71,6 +99,7 @@ function RegisterPage() {
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          error={errors.password}
         />
 
         <PasswordField
@@ -80,13 +109,12 @@ function RegisterPage() {
           autoComplete="new-password"
           required
           value={confirmPassword}
-          onChange={(event) => setConfirmPassword(event.target.value
-          )}
-          error={confirmError}
+          onChange={(event) => setConfirmPassword(event.target.value)}
+          error={errors.confirmPassword}
         />
 
         <div className="flex justify-center pt-2">
-          <Button type="submit">Start Journaling</Button>
+          <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Creating account...' : 'Start Journaling'}</Button>
         </div>
       </form>
 
