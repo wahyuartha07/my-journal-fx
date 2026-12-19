@@ -6,9 +6,8 @@ function AuthLayout({ image, imagePosition = 'right', children }) {
   return (
     <main className="flex min-h-screen bg-white">
       <section
-        className={`flex w-1/2 items-center justify-center px-8 ${
-          isImageLeft ? 'order-2' : 'order-1'
-        }`}
+        className={`flex w-1/2 items-center justify-center px-8 py-12 ${isImageLeft ? 'order-2' : 'order-1'
+          }`}
       >
         <div className="w-full max-w-md">
           <div className="flex items-center justify-center gap-3">
@@ -25,9 +24,10 @@ function AuthLayout({ image, imagePosition = 'right', children }) {
         </div>
       </section>
 
-      <section className={`w-1/2 ${isImageLeft ? 'order-1' : 'order-2'}`}>
-        <img src={image} alt="" className="h-full w-full object-cover" />
-      </section>
+      <section
+        className={`sticky top-0 h-screen w-1/2 ${isImageLeft ? 'order-1' : 'order-2'
+          }`}
+      ><img src={image} alt="" className="h-full w-full object-cover" /></section>
     </main>
   );
 }
