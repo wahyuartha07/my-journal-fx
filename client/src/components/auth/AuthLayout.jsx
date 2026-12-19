@@ -1,13 +1,22 @@
-import logo from '../../assets/logo.svg'
+import logo from '../../assets/logo.svg';
+import authBackground from '../../assets/auth-bg.png';
 
-function AuthLayout({ image, imagePosition = 'right', children }) {
-  const isImageLeft = imagePosition === 'left';
+function AuthLayout({ formPosition = 'left', children }) {
+  const isFormRight = formPosition === 'right';
 
   return (
-    <main className="flex min-h-screen bg-white">
+    <main className="relative min-h-screen">
+      <img
+        src={authBackground}
+        alt=""
+        className="fixed inset-0 h-full w-full object-cover"
+      />
+
       <section
-        className={`flex w-1/2 items-center justify-center px-8 py-12 ${isImageLeft ? 'order-2' : 'order-1'
-          }`}
+        style={{ viewTransitionName: 'auth-form' }}
+        className={`relative z-10 flex min-h-screen w-1/2 items-center justify-center bg-white px-8 py-12 ${
+          isFormRight ? 'ml-auto' : ''
+        }`}
       >
         <div className="w-full max-w-md">
           <div className="flex items-center justify-center gap-3">
@@ -23,11 +32,6 @@ function AuthLayout({ image, imagePosition = 'right', children }) {
           <div className="mt-10">{children}</div>
         </div>
       </section>
-
-      <section
-        className={`sticky top-0 h-screen w-1/2 ${isImageLeft ? 'order-1' : 'order-2'
-          }`}
-      ><img src={image} alt="" className="h-full w-full object-cover" /></section>
     </main>
   );
 }

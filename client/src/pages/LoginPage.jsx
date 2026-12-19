@@ -25,7 +25,7 @@ function LoginPage() {
   };
 
   return (
-    <AuthLayout image={loginImage} imagePosition="right">
+    <AuthLayout>
       <AuthTabs />
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">

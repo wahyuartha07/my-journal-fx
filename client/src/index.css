@@ -18,3 +18,8 @@
 body {
   @apply bg-page text-ink font-sans;
 }
+
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: ease-in-out;
+}
