@@ -30,8 +30,7 @@ export const register = async (req, res) => {
 
     res.status(201).json({
         message: 'Registered successfully',
-        data: { user: toPublicUser(user) },
-        token: signToken(user.id)
+        data: { user: toPublicUser(user), token },
     });
 };
 
