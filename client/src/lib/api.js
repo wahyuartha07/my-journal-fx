@@ -29,6 +29,12 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
     throw new ApiError(0, 'Cannot connect to the server. Please try again.');
   }
 
+  if ([502, 503, 504].includes(response.status)) {
+    throw new ApiError(
+      response.status,
+      'Cannot connect to the server. Please try again.'
+    )
+  }
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
