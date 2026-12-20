@@ -20,6 +20,8 @@ Decisions agreed during system design (Milestone 1).
 | Platform field (MT4/MT5) | Removed |
 | Account status "Breached" | Use `ARCHIVED` |
 | Mobile version | Not included, desktop only |
+| Change (Dec 2026): dashboard container widened to max 1440px (Figma uses ~1150px); content pages may be refined from Figma during implementation.
+
 
 ## Change Requests to the Figma Design
 
