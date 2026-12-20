@@ -8,6 +8,8 @@ import TextField from '../components/ui/TextField.jsx';
 import PasswordField from '../components/ui/PasswordField.jsx';
 import Button from '../components/ui/Button.jsx';
 import Toast from '../components/ui/Toast.jsx';
+import { useNavigate } from 'react-router'
+import { setToken } from '../lib/token'
 
 function RegisterPage() {
   const [name, setName] = useState('');
@@ -17,6 +19,7 @@ function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [notice, setNotice] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -30,11 +33,12 @@ function RegisterPage() {
     setIsSubmitting(true)
 
     try {
-      const data = await apiRequest('/auth/register', {
+      const result = await apiRequest('/auth/register', {
         method: 'POST',
         body: { name, email, password },
       })
-      console.log('Registration success:', data)
+      setToken(result.token)
+      navigate('/dashboard', { replace: true })
     } catch (error) {
       if (error.errors) {
         setErrors({
