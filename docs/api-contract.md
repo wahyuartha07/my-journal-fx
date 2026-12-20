@@ -63,8 +63,8 @@ If it does not, the API answers **`404`**, as if the data does not exist.
 
 | Method | URL | Body | Success |
 |---|---|---|---|
-| POST | `/auth/register` | name, email, password | 201, user + token |
-| POST | `/auth/login` | email, password | 200, user + token |
+| POST | `/auth/register` | name, email, password | 201, `data: { user, token }` |
+| POST | `/auth/login` | email, password | 200, `data: { user, token }` |
 | GET | `/me` | | 200, current user |
 | PATCH | `/me` | name, email | 200, updated user |
 | PATCH | `/me/password` | currentPassword, newPassword | 200 |
