@@ -6,10 +6,10 @@ function AuthLayout({ formPosition = 'left', children }) {
 
   return (
     <main className="relative min-h-screen">
-      <img
+     <img
         src={authBackground}
         alt=""
-        className="fixed inset-0 h-full w-full object-cover"
+        className="fixed inset-0 hidden h-full w-full object-cover lg:block"
       />
 
       <section
