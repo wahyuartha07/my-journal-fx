@@ -3,6 +3,7 @@ import { Mail } from 'lucide-react';
 import { useNavigate } from 'react-router'
 import { apiRequest } from '../lib/api'
 import { setToken } from '../lib/token'
+import { useAuth } from '../hooks/useAuth'
 import AuthLayout from '../components/auth/AuthLayout.jsx';
 import AuthTabs from '../components/auth/AuthTabs.jsx';
 import SocialLogin from '../components/auth/SocialLogin.jsx';
@@ -18,6 +19,7 @@ function LoginPage() {
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -29,7 +31,7 @@ function LoginPage() {
         method: 'POST',
         body: { email, password },
       })
-      setToken(result.data.token)
+      setToken(result.data.token, result.data.user)
       navigate('/dashboard', { replace: true })
     } catch (error) {
       if (error.status === 401) {
