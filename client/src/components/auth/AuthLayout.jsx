@@ -14,8 +14,8 @@ function AuthLayout({ formPosition = 'left', children }) {
 
       <section
         style={{ viewTransitionName: 'auth-form' }}
-        className={`relative z-10 flex min-h-screen w-1/2 items-center justify-center bg-white px-8 py-12 ${
-          isFormRight ? 'ml-auto' : ''
+        className={`relative z-10 flex min-h-screen w-full items-start justify-center bg-white px-6 pt-[12vh] pb-12 sm:px-8 lg:w-1/2 ${
+          isFormRight ? 'lg:ml-auto' : ''
         }`}
       >
         <div className="w-full max-w-md">

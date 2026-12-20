@@ -1,48 +1,42 @@
-import { NavLink, useNavigate } from 'react-router';
-import { flushSync } from 'react-dom';
+import { NavLink, useLocation } from 'react-router'
 
 const tabClass = ({ isActive }) =>
-  `flex-1 rounded-md py-2 text-center transition-colors ${
-    isActive ? 'bg-primary text-white shadow' : 'text-ink hover:bg-white/60'
-  }`;
-
-const tabStyle = ({ isActive }) =>
-  isActive ? { viewTransitionName: 'auth-active-tab' } : undefined;
+  `relative z-10 flex-1 rounded-md py-2 text-center transition-colors ${
+    isActive ? 'text-white' : 'text-ink hover:bg-white/60'
+  }`
 
 function AuthTabs() {
-  const navigate = useNavigate();
-
-  const handleClick = (event, to) => {
-    if (!document.startViewTransition) {
-      return;
-    }
-
-    event.preventDefault();
-    document.startViewTransition(() => {
-      flushSync(() => navigate(to));
-    });
-  };
+  const { pathname } = useLocation()
+  const isRegister = pathname === '/register'
 
   return (
-    <nav className="mx-auto flex w-full max-w-sm rounded-lg bg-line p-1">
+    <nav className="relative mx-auto flex w-full max-w-sm rounded-lg bg-line p-1">
+      <span
+        aria-hidden="true"
+        style={{ viewTransitionName: 'auth-tab-indicator' }}
+        className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-primary shadow ${
+          isRegister ? 'translate-x-full' : ''
+        }`}
+      />
+
       <NavLink
         to="/login"
+        viewTransition
         className={tabClass}
-        style={tabStyle}
-        onClick={(event) => handleClick(event, '/login')}
+        style={{ viewTransitionName: 'auth-tab-login' }}
       >
         Login
       </NavLink>
       <NavLink
         to="/register"
+        viewTransition
         className={tabClass}
-        style={tabStyle}
-        onClick={(event) => handleClick(event, '/register')}
+        style={{ viewTransitionName: 'auth-tab-register' }}
       >
         Register
       </NavLink>
     </nav>
-  );
+  )
 }
 
-export default AuthTabs;
+export default AuthTabs
